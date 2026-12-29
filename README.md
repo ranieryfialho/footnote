@@ -28,7 +28,7 @@ Você precisa de:
 - Python 3.10 ou mais novo (3.12 para a `statistical-analysis`)
 - Git
 
-Até agora, a skill só foi usada de ponta a ponta no Claude Code. Nos outros programas, a instalação segue a pasta padrão `.agents/skills`, mas o uso ainda não foi testado. Se algo falhar, abra uma [issue](https://github.com/ranieryfialho/footnote/issues).
+Até agora, a skill foi testada no Claude Code e no Antigravity. Nos outros programas, a instalação segue a pasta padrão `.agents/skills`, mas o uso ainda não foi testado. Se algo falhar, abra uma [issue](https://github.com/ranieryfialho/footnote/issues).
 
 ## Usar
 
