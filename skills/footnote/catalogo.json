@@ -1,0 +1,107 @@
+{
+  "revisado_em": "2026-12-29",
+  "skills": {
+    "checador-citacoes": {
+      "repo": "kayquer/citacoes-abnt-skill",
+      "commit": "faeca48854f48a32e81e9b92510362bd90e28314",
+      "caminho": "skills/checador-citacoes",
+      "prioridade": 1,
+      "usar_quando": "Sempre: confere se cada referência existe e se citações e lista combinam",
+      "evitar_quando": "Só se o usuário pedir para tirar",
+      "extras": [
+        "scripts",
+        "data/instituicoes.json"
+      ],
+      "revisao": "completa",
+      "nota": "Ainda não tem auditoria no skills.sh. Os scripts enviam título, autor e identificadores das referências a Crossref, OpenAlex, Semantic Scholar, Open Library e Google Books e abrem os links citados. O texto do trabalho não é enviado. Guarda as respostas em ~/.cache/citacoes-abnt. O autor é pouco conhecido (3 estrelas no GitHub na revisão), então a confiança vem da leitura do código, não da comunidade."
+    },
+    "abnt-formatacao": {
+      "repo": "kayquer/citacoes-abnt-skill",
+      "commit": "faeca48854f48a32e81e9b92510362bd90e28314",
+      "caminho": "skills/abnt-formatacao",
+      "prioridade": 1,
+      "usar_quando": "Sempre que a norma for ABNT: capa, estrutura, citações e referências, com perfis de 50 instituições",
+      "evitar_quando": "A norma não é ABNT",
+      "extras": [
+        "scripts",
+        "data/instituicoes.json"
+      ],
+      "revisao": "completa",
+      "nota": "Os scripts criam o modelo em Word e conferem a formatação. Os textos resumem guias públicos de bibliotecas, porque as normas da ABNT são pagas: confira com o manual da instituição. O alerta médio do Snyk é porque ela lê documentos e páginas de terceiros. O autor é pouco conhecido (3 estrelas no GitHub na revisão), então a confiança vem da leitura do código, não da comunidade."
+    },
+    "literature-review": {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "commit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+      "caminho": "skills/literature-review",
+      "prioridade": 1,
+      "usar_quando": "Haverá revisão de literatura: planejar a busca, registrar o que entrou e o que saiu, sintetizar por tema",
+      "evitar_quando": "As fontes já estão definidas e lidas",
+      "ignorar": [
+        "scripts/generate_*"
+      ],
+      "revisao": "completa",
+      "nota": "Os scripts que geram imagens por IA paga e PDF não são instalados: são o motivo do alerta alto do Snyk, que avalia a skill inteira. Ela ainda sugere um serviço externo pago de busca, que a regra instalada junto proíbe sem autorização."
+    },
+    "scientific-critical-thinking": {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "commit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+      "caminho": "skills/scientific-critical-thinking",
+      "prioridade": 1,
+      "usar_quando": "Definir o método, avaliar a qualidade dos estudos lidos ou preparar a defesa",
+      "evitar_quando": "Só falta formatar o trabalho",
+      "revisao": "completa",
+      "nota": "Só texto, sem código. O alerta médio do Snyk é porque ela lê artigos de terceiros."
+    },
+    "statistical-analysis": {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "commit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+      "caminho": "skills/statistical-analysis",
+      "prioridade": 1,
+      "usar_quando": "Pesquisa quantitativa ou mista: calcular o tamanho da amostra e planejar a análise no projeto, e depois analisar os dados",
+      "evitar_quando": "Pesquisa só qualitativa ou só bibliográfica",
+      "revisao": "completa",
+      "nota": "O script calcula tudo no computador, sem internet. Ela instala pacotes de Python, como pandas e scipy, em um ambiente separado. O relatório segue o estilo APA: adapte à norma do trabalho."
+    },
+    "biblioteca-citacoes": {
+      "repo": "kayquer/citacoes-abnt-skill",
+      "commit": "faeca48854f48a32e81e9b92510362bd90e28314",
+      "caminho": "skills/biblioteca-citacoes",
+      "prioridade": 2,
+      "usar_quando": "Há muitas referências para organizar: dissertação, tese, revisão de literatura ou lista vinda do Zotero, BibTeX ou RIS",
+      "evitar_quando": "Trabalho curto, com poucas referências",
+      "extras": [
+        "scripts",
+        "data/instituicoes.json"
+      ],
+      "revisao": "completa",
+      "nota": "Ainda não tem auditoria no skills.sh. Busca os dados de cada obra pelas mesmas bases públicas da checador-citacoes e guarda tudo em biblioteca.json, no projeto. O autor é pouco conhecido (3 estrelas no GitHub na revisão), então a confiança vem da leitura do código, não da comunidade."
+    },
+    "scientific-writing": {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "commit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+      "caminho": "skills/scientific-writing",
+      "prioridade": 2,
+      "usar_quando": "Escrever ou revisar o texto, principalmente artigo para revista",
+      "evitar_quando": "A instituição não permite IA na escrita, ou a escrita ainda não começou",
+      "ignorar": [
+        "scripts",
+        "assets/*.json",
+        "assets/*.csv",
+        "references/source_ledger.md",
+        "references/cli_reference.md"
+      ],
+      "revisao": "completa",
+      "nota": "Só a orientação em texto é instalada. Ficam de fora os scripts de controle, que não são necessários, e os 2 arquivos marcados como críticos pelo Agent Trust Hub. Esse alerta aponta o endereço do site oficial da rede EQUATOR, que reúne guias para relatar pesquisas, e parece falso positivo."
+    },
+    "grilling": {
+      "repo": "mattpocock/skills",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "caminho": "skills/productivity/grilling",
+      "prioridade": 2,
+      "usar_quando": "Há decisões em aberto sobre tema, pergunta ou método, ou para treinar a defesa com perguntas difíceis",
+      "evitar_quando": "O plano já está fechado e aprovado",
+      "revisao": "completa",
+      "nota": "Só texto, sem código. O alerta médio do Snyk é porque ela manda o agente procurar fatos no projeto, onde pode haver texto de terceiros."
+    }
+  }
+}
